@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useAnimate } from "motion/react";
 import { Check, Send } from "lucide-react";
 import { DESTINATIONS, SITE } from "@/constants/site";
@@ -11,7 +11,7 @@ type Status = "idle" | "error" | "sent";
 /** Fields that make up the trip (trip type always has a choice, so it isn't counted). */
 const TRIP_FIELDS = ["name", "phone", "destination", "dates", "travellers"] as const;
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ defaultDestination }: { defaultDestination?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [filled, setFilled] = useState(0);
   const filledRef = useRef(0);
@@ -30,6 +30,12 @@ export default function EnquiryForm() {
     if (status === "error" && n === TRIP_FIELDS.length) setStatus("idle");
     emitTrip({ progress: n / TRIP_FIELDS.length, cheer: grew ? "one" : undefined });
   }
+
+  // A destination page pre-selects its destination: count it from the start.
+  useEffect(() => {
+    if (scope.current) track(scope.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -115,7 +121,7 @@ export default function EnquiryForm() {
           />
         </Field>
         <Field label="Destination" htmlFor="destination">
-          <select id="destination" name="destination" required defaultValue="" className="field py-2.5">
+          <select id="destination" name="destination" required defaultValue={defaultDestination ?? ""} className="field py-2.5">
             <option value="" disabled>
               Choose one
             </option>

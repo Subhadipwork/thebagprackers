@@ -4,6 +4,8 @@ import { fileURLToPath } from "node:url";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "export",
+  // /destinations/meghalaya/ is written as destinations/meghalaya/index.html, which nginx serves as-is.
+  trailingSlash: true,
   images: {
     // Unsplash photos get a responsive srcset from Unsplash's CDN (see lib/image-loader.ts).
     loader: "custom",

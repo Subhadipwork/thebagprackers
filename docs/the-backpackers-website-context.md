@@ -2,7 +2,7 @@
 
 Base context for the design, development, branding and content of The Backpackers website.
 
-Logo: [`public/the-backpackers-logo.jpg`](../public/the-backpackers-logo.jpg)
+Logo: [`public/the-bagpackers-logo.webp`](../public/the-bagpackers-logo.webp) (updated Dec 2026; original: `public/the-backpackers-logo.jpg`)
 
 ## Brand assets (from the logo)
 

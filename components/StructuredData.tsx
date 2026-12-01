@@ -17,7 +17,7 @@ export default function StructuredData() {
         slogan: SITE.tagline,
         description: SITE.description,
         url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/the-backpackers-logo.webp`,
+        logo: `${SITE_URL}/the-bagpackers-logo.webp`,
         image: photo(HERO_PHOTO, 1200, 630),
         email: SITE.email,
         telephone: SITE.phone.replace(/\s/g, ""),

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import HikerScene from "@/components/line-art/HikerScene";
 import { TRIP_EVENT, type TripDetail } from "@/lib/trip-events";
 import { cn } from "@/lib/utils";
@@ -55,17 +55,36 @@ export function TripCaption({ className, tail = "down" }: { className?: string; 
  */
 export default function TripTrail({ className }: { className?: string }) {
   const [wide, setWide] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  // Laptops: the trail is pinned to the bottom of the screen. Keep it tucked away while the
+  // section is still arriving, and let it rise in once the section reaches the top.
+  const arrive = useMotionValue(1);
+  const shown = useSpring(arrive, { stiffness: 160, damping: 28 });
+  const y = useTransform(shown, [0, 1], [90, 0]);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
-    const sync = () => setWide(mq.matches);
+    const section = ref.current?.closest("section");
+    const update = () => {
+      if (!mq.matches || !section) return arrive.set(1);
+      const top = section.getBoundingClientRect().top;
+      arrive.set(top < window.innerHeight * 0.25 ? 1 : 0);
+    };
+    const sync = () => {
+      setWide(mq.matches);
+      update();
+    };
     sync();
     mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      mq.removeEventListener("change", sync);
+      window.removeEventListener("scroll", update);
+    };
+  }, [arrive]);
 
   return (
-    <div className={cn("relative", className)}>
+    <motion.div ref={ref} className={cn("relative", className)} style={wide ? { y, opacity: shown } : undefined}>
       {/* the sky fades into the section, so the drawing grows out of the page */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-cream-dark to-transparent" />
       <HikerScene
@@ -81,6 +100,6 @@ export default function TripTrail({ className }: { className?: string }) {
       <div className="pointer-events-none absolute inset-x-0 top-6 z-20 flex justify-center px-4 lg:hidden">
         <TripCaption tail="none" className="text-center" />
       </div>
-    </div>
+    </motion.div>
   );
 }

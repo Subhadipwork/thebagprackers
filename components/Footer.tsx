@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MapPin, MessageCircle, Mountain, Phone } from "luci
 import { DESTINATIONS, NAV_LINKS, SITE } from "@/constants/site";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BackToTop, FooterWordmark } from "@/components/FooterMotion";
+import { destinationPath } from "@/constants/destinations";
 
 const heading = "text-[11px] font-semibold uppercase tracking-[0.22em] text-cream/45";
 const link =
@@ -28,12 +29,12 @@ export default function Footer() {
         <BlurFade inView className="col-span-2 lg:col-span-1">
           <div className="inline-block rounded-2xl bg-cream p-2.5 transition-transform duration-300 hover:-rotate-1 hover:scale-[1.02]">
             <Image
-              src="/the-backpackers-logo-wide.webp"
+              src="/the-bagpackers-logo-wide.webp"
               alt="The Backpackers"
               width={480}
-              height={200}
+              height={175}
               unoptimized
-              className="h-12 w-auto mix-blend-multiply"
+              className="h-12 w-auto"
             />
           </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream/70">
@@ -93,7 +94,7 @@ export default function Footer() {
           <ul className="mt-5 space-y-3">
             {DESTINATIONS.map((d) => (
               <li key={d.slug}>
-                <a href="#destinations" className={link}>
+                <a href={destinationPath(d.slug)} className={link}>
                   {d.name}
                 </a>
               </li>

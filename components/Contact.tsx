@@ -6,7 +6,7 @@ import { SITE } from "@/constants/site";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { RevealText } from "@/components/ui/reveal-text";
 
-export default function Contact() {
+export default function Contact({ destination }: { destination?: string } = {}) {
   const details = [
     { icon: Phone, label: "Call us", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
     {
@@ -91,7 +91,7 @@ export default function Contact() {
         </div>
 
         <BlurFade inView delay={0.1} direction="up" offset={24} className="pointer-events-auto">
-          <EnquiryForm />
+          <EnquiryForm defaultDestination={destination} />
         </BlurFade>
       </div>
 

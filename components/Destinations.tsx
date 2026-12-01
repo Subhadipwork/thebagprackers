@@ -1,13 +1,19 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Compass } from "lucide-react";
 import { CardStack } from "@/components/ui/skiper/card-stack";
 import { DESTINATIONS, photo } from "@/constants/site";
+import { destinationPath } from "@/constants/destinations";
 import { RevealText } from "@/components/ui/reveal-text";
 
 function DestinationCard({ d, index }: { d: (typeof DESTINATIONS)[number]; index: number }) {
   return (
     <article className="group grid overflow-hidden rounded-[28px] bg-white shadow-[0_20px_50px_-24px_rgba(20,42,30,0.45)] ring-1 ring-forest/5 md:min-h-[420px] md:grid-cols-[1.15fr_1fr]">
-      <div className="relative aspect-[16/10] md:aspect-auto">
+      <Link
+        href={destinationPath(d.slug)}
+        aria-label={`Explore ${d.name}`}
+        className="relative block aspect-[16/10] overflow-hidden md:aspect-auto"
+      >
         <Image
           src={photo(d.photo, 1100, 800)}
           alt={d.alt}
@@ -15,15 +21,23 @@ function DestinationCard({ d, index }: { d: (typeof DESTINATIONS)[number]; index
           sizes="(min-width: 768px) 55vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-105"
         />
-      </div>
+        <span className="absolute bottom-4 left-4 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-forest opacity-0 shadow-lg backdrop-blur transition duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          View details <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </span>
+      </Link>
       <div className="flex flex-col justify-center p-7 sm:p-10">
         <span className="font-display text-sm font-bold text-sunset-deep">0{index + 1}</span>
         <h3 className="mt-2 font-display text-3xl font-bold text-forest sm:text-4xl">{d.name}</h3>
         <p className="mt-4 leading-relaxed text-muted">{d.teaser}</p>
-        <a href="#contact" className="btn-forest mt-8 self-start">
-          Enquire about {d.name}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-        </a>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link href={destinationPath(d.slug)} className="btn-forest">
+            Explore {d.name}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+          </Link>
+          <a href="#contact" className="link-slide text-sm font-semibold text-forest hover:text-sunset-deep">
+            Enquire
+          </a>
+        </div>
       </div>
     </article>
   );

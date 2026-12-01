@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const SHRINK_AT = 80; // px scrolled before the bar turns into a floating pill
 const PILL_MAX = 980; // pill width on laptops
 const spring = { type: "spring", stiffness: 260, damping: 32 } as const;
+const hashOf = (href: string) => href.slice(href.indexOf("#"));
 
 /**
  * Resizable navbar: a full-width bar at the top of the page that shrinks into a floating,
@@ -35,7 +36,7 @@ export default function Navbar() {
 
   // Highlight the section in view.
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.querySelector<HTMLElement>(l.href)).filter(
+    const sections = NAV_LINKS.map((l) => document.querySelector<HTMLElement>(hashOf(l.href))).filter(
       (s): s is HTMLElement => !!s,
     );
     const io = new IntersectionObserver(
@@ -79,16 +80,16 @@ export default function Navbar() {
             shrunk ? "h-[60px] px-3 sm:px-4" : "container-page h-[72px]",
           )}
         >
-          <a href="#top" aria-label="The Backpackers home" className="shrink-0 transition-transform duration-300 hover:scale-[1.03]">
+          <a href="/" aria-label="The Backpackers home" className="shrink-0 transition-transform duration-300 hover:scale-[1.03]">
             <Image
-              src="/the-backpackers-logo-wide.webp"
+              src="/the-bagpackers-logo-wide.webp"
               alt="The Backpackers"
               width={480}
-              height={200}
+              height={175}
               loading="eager"
               unoptimized
               className={cn(
-                "w-auto mix-blend-multiply transition-[height] duration-300 ease-out",
+                "w-auto transition-[height] duration-300 ease-out",
                 shrunk ? "h-10" : "h-12 sm:h-[52px]",
               )}
             />
@@ -97,7 +98,7 @@ export default function Navbar() {
           <ul className="hidden items-center gap-1 md:flex">
             {NAV_LINKS.map((link) => (
               <li key={link.href} className="relative">
-                {active === link.href && (
+                {active === hashOf(link.href) && (
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute inset-0 rounded-full bg-forest/[0.08]"
@@ -106,11 +107,11 @@ export default function Navbar() {
                 )}
                 <a
                   href={link.href}
-                  aria-current={active === link.href ? "true" : undefined}
+                  aria-current={active === hashOf(link.href) ? "true" : undefined}
                   className={cn(
                     "relative block rounded-full py-2 text-sm font-medium transition-[color,padding] duration-300",
                     shrunk ? "px-3" : "px-3.5",
-                    active === link.href ? "text-forest" : "text-forest/75 hover:text-forest",
+                    active === hashOf(link.href) ? "text-forest" : "text-forest/75 hover:text-forest",
                   )}
                 >
                   <TextRoll>{link.label}</TextRoll>
@@ -172,7 +173,7 @@ export default function Navbar() {
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className={cn("block py-3 text-base font-medium", active === link.href ? "text-sunset-deep" : "text-forest")}
+                      className={cn("block py-3 text-base font-medium", active === hashOf(link.href) ? "text-sunset-deep" : "text-forest")}
                     >
                       {link.label}
                     </a>

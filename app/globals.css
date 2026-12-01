@@ -115,3 +115,15 @@
 .link-slide:hover {
   background-size: 100% 1px;
 }
+
+/* Destination hero: the photo settles from a slight zoom (transform only, keeps LCP fast). */
+@keyframes dest-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.dest-zoom {
+  animation: dest-zoom 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dest-zoom { animation: none; }
+}
